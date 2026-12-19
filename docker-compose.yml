@@ -1,0 +1,26 @@
+# 一鍵啟動 tiapot + Lavalink：docker compose up -d
+# restart: unless-stopped = 程式當掉或電腦重開機都會自動重新啟動（24 小時運作的關鍵）
+services:
+  lavalink:
+    image: ghcr.io/lavalink-devs/lavalink:4
+    restart: unless-stopped
+    environment:
+      - _JAVA_OPTIONS=-Xmx512M
+    volumes:
+      - ./lavalink/application.yml:/opt/Lavalink/application.yml:ro
+      - ./sounds:/sounds:ro
+    expose:
+      - "2333"
+
+  tiapot:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      - LAVALINK_URL=lavalink:2333
+      - DB_PATH=/app/data/tiapot.db
+      - AIRHORN_FILE=/sounds/airhorn.wav
+    volumes:
+      - ./data:/app/data
+    depends_on:
+      - lavalink

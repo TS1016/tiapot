@@ -1,0 +1,27 @@
+# Lavalink 音樂伺服器設定（tiapot 播歌用）
+server:
+  port: 2333
+  address: 0.0.0.0
+lavalink:
+  # 想用 YouTube 需要另外裝 youtube-plugin（YouTube 服務條款禁止這種播放方式，請自行評估風險）：
+  # plugins:
+  #   - dependency: "dev.lavalink.youtube:youtube-plugin:版本號"   # 版本號請到 github.com/lavalink-devs/youtube-source 查最新
+  server:
+    password: "youshallnotpass"   # 要跟 .env 的 LAVALINK_PASSWORD 一樣
+    sources:
+      youtube: false
+      bandcamp: true
+      soundcloud: true
+      twitch: true
+      vimeo: true
+      http: true
+      local: true                 # 讓喇叭突襲可以播 /sounds 裡的音檔
+    bufferDurationMs: 400
+    frameBufferDurationMs: 5000
+    youtubePlaylistLoadLimit: 6
+    playerUpdateInterval: 5
+    gc-warnings: true
+logging:
+  level:
+    root: INFO
+    lavalink: INFO
