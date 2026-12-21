@@ -91,7 +91,7 @@ module.exports = {
           { name: '整人功能', value: s.pranks_enabled ? '開' : '關', inline: true },
           { name: '菜雞每日上限', value: String(s.chicken_daily_limit), inline: true },
           { name: '每日一圖', value: s.daily_image ? '開' : '關', inline: true },
-        )], ephemeral: true });
+        )] });
       },
     },
     {

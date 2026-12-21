@@ -34,9 +34,9 @@ module.exports = {
         const rows = store.all(`SELECT c.*, (SELECT COUNT(*) FROM chicken_votes v WHERE v.guild_id = c.guild_id AND v.puuid = c.puuid) votes
           FROM chicken c WHERE guild_id = ? ORDER BY votes DESC, created DESC LIMIT 40`, g);
         const lines = rows.map((r) => `🐔 **${r.riot_id}** · ${r.votes + 1} 人回報 · ${r.reason} · ${status(r)}`);
-        return i.reply({ embeds: [embed(`菜雞名單（${rows.length}）`, COLORS.warn).setDescription(lines.join('\n') || '名單是空的，大家運氣不錯。')], ephemeral: true });
+        return i.reply({ embeds: [embed(`菜雞名單（${rows.length}）`, COLORS.warn).setDescription(lines.join('\n') || '名單是空的，大家運氣不錯。')] });
       }
-      await i.deferReply({ ephemeral: true });
+      await i.deferReply();
       const acc = await riot.resolve(i.options.getString('riot_id'));
       if (!acc) return i.editReply('找不到這個 Riot ID。');
       const rid = riotIdText(acc);
