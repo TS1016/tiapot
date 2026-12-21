@@ -110,7 +110,7 @@ module.exports = {
         const t = i.options.getString('target');
         if (t === 'autolive') {
           store.run('UPDATE links SET autolive = 0 WHERE user_id = ?', i.user.id);
-          return i.reply({ content: '已關閉你的開局自動推播。', ephemeral: true });
+          return i.reply({ content: `<@${i.user.id}> 已關閉自己的開局自動推播。`, allowedMentions: { parse: [] } });
         }
         if (t === 'all') {
           if (!isAdmin(i.member)) return replyError(i, '只有管理員可以停止全部。');
@@ -121,11 +121,11 @@ module.exports = {
         let list = activities.list(i.guild.id, t || undefined);
         if (t === 'prank' && !isAdmin(i.member)) list = list.filter((a) => a.targetId === i.user.id || a.ownerId === i.user.id);
         if (!list.length) return i.reply({ content: t ? `目前沒有進行中的${TYPE_ZH[t]}。` : '目前沒有進行中的活動。', ephemeral: true });
-        if (t && list.length === 1) return i.reply({ content: await stopOne(i, list[0]), ephemeral: true });
+        if (t && list.length === 1) return i.reply({ content: await stopOne(i, list[0]), allowedMentions: { parse: [] } });
         if (t === 'prank') {
           const msgs = [];
           for (const a of list) msgs.push(await stopOne(i, a));
-          return i.reply({ content: msgs.join('\n'), ephemeral: true });
+          return i.reply({ content: msgs.join('\n'), allowedMentions: { parse: [] } });
         }
         const shown = list.slice(0, 20);
         const rows = [];
@@ -133,7 +133,7 @@ module.exports = {
           rows.push(new ActionRowBuilder().addComponents(shown.slice(k, k + 5).map((a) => new ButtonBuilder().setCustomId(`admin:stop:${a.id}`).setLabel(`停止：${a.label}`.slice(0, 80)).setStyle(ButtonStyle.Danger))));
         }
         const lines = shown.map((a) => `• **${a.label}**（${TYPE_ZH[a.type]}）${a.ownerId ? ` · 發起：<@${a.ownerId}>` : ''} · <t:${Math.floor(a.startedAt / 1000)}:R>`);
-        return i.reply({ embeds: [embed('進行中的活動', COLORS.warn).setDescription(lines.join('\n'))], components: rows, ephemeral: true });
+        return i.reply({ embeds: [embed('進行中的活動', COLORS.warn).setDescription(lines.join('\n'))], components: rows, allowedMentions: { parse: [] } });
       },
     },
   ],
@@ -142,7 +142,7 @@ module.exports = {
     if (action === 'stop') {
       const a = activities.get(i.guild.id, id);
       if (!a) return i.reply({ content: '這個活動已經結束了。', ephemeral: true });
-      return i.reply({ content: await stopOne(i, a), ephemeral: true });
+      return i.reply({ content: await stopOne(i, a), allowedMentions: { parse: [] } });
     }
   },
 };

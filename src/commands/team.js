@@ -164,7 +164,7 @@ module.exports = {
         if (!isAdmin(i.member)) return replyError(i, '只有管理員可以設定實力分。');
         const m = i.options.getUser('member');
         store.run('INSERT INTO manual_score (guild_id, user_id, score) VALUES (?,?,?) ON CONFLICT(guild_id, user_id) DO UPDATE SET score = excluded.score', g.id, m.id, i.options.getNumber('score'));
-        return i.reply({ content: `已把 <@${m.id}> 的實力分設為 ${i.options.getNumber('score')}。`, ephemeral: true });
+        return i.reply({ content: `已把 <@${m.id}> 的實力分設為 ${i.options.getNumber('score')}。`, allowedMentions: { parse: [] } });
       }
       if (sub === 'elo') {
         const rows = store.all('SELECT * FROM elo WHERE guild_id = ? ORDER BY rating DESC LIMIT 20', g.id);

@@ -79,7 +79,7 @@ module.exports = {
       async execute(i) {
         const e = store.economy(i.guild.id, i.user.id);
         if (i.options.getSubcommand() === 'list') {
-          return i.reply({ embeds: [embed('🛒 群內商店', COLORS.fun).setDescription(SHOP.map((s) => `**${s.name}** · ${s.price} 金幣\n${s.desc}`).join('\n\n')).setFooter({ text: `你有 ${e.coins} 金幣 · /daily 簽到、問答、猜英雄都能賺` })], ephemeral: true });
+          return i.reply({ embeds: [embed('🛒 群內商店', COLORS.fun).setDescription(SHOP.map((s) => `**${s.name}** · ${s.price} 金幣\n${s.desc}`).join('\n\n')).setFooter({ text: `你有 ${e.coins} 金幣 · /daily 簽到、問答、猜英雄都能賺` })] });
         }
         const item = SHOP.find((s) => s.id === i.options.getString('item'));
         const value = i.options.getString('value').trim();
@@ -136,11 +136,11 @@ module.exports = {
           if (!m || +m[1] > 12 || +m[2] > 31 || +m[1] < 1 || +m[2] < 1) return replyError(i, '格式要像 03-15。');
           const mmdd = `${m[1].padStart(2, '0')}-${m[2].padStart(2, '0')}`;
           store.run('INSERT OR REPLACE INTO birthdays (guild_id, user_id, mmdd) VALUES (?,?,?)', i.guild.id, i.user.id, mmdd);
-          return i.reply({ content: `🎂 已記下你的生日 ${mmdd}，當天會公告並給你壽星身分組。`, ephemeral: true });
+          return i.reply({ content: `🎂 已記下 <@${i.user.id}> 的生日 ${mmdd}，當天會公告並給壽星身分組。`, allowedMentions: { parse: [] } });
         }
         if (sub === 'remove') {
           store.run('DELETE FROM birthdays WHERE guild_id = ? AND user_id = ?', i.guild.id, i.user.id);
-          return i.reply({ content: '已移除。', ephemeral: true });
+          return i.reply({ content: `<@${i.user.id}> 移除了自己的生日。`, allowedMentions: { parse: [] } });
         }
         const today = dayKey(new Date(), config.timezone).slice(5);
         const rows = store.all('SELECT * FROM birthdays WHERE guild_id = ? ORDER BY CASE WHEN mmdd >= ? THEN 0 ELSE 1 END, mmdd LIMIT 15', i.guild.id, today);
@@ -235,7 +235,7 @@ module.exports = {
         const sub = i.options.getSubcommand();
         if (sub === 'list') {
           const rows = store.all('SELECT * FROM autoreplies WHERE guild_id = ?', i.guild.id);
-          return i.reply({ content: rows.map((r) => `「${r.keyword}」→ ${r.response}`).join('\n') || '沒有設定。', ephemeral: true });
+          return i.reply({ content: rows.map((r) => `「${r.keyword}」→ ${r.response}`).join('\n') || '沒有設定自動回應。', allowedMentions: { parse: [] } });
         }
         if (!i.member.permissions.has('ManageMessages')) return replyError(i, '需要「管理訊息」權限。');
         const kw = i.options.getString('keyword').toLowerCase();
@@ -243,10 +243,10 @@ module.exports = {
           const resp = i.options.getString('response');
           if (/@everyone|@here/.test(resp)) return replyError(i, '回應不能有全體提及。');
           store.run('INSERT OR REPLACE INTO autoreplies (guild_id, keyword, response) VALUES (?,?,?)', i.guild.id, kw, resp);
-          return i.reply({ content: `已新增：有人說「${kw}」就回「${resp}」。`, ephemeral: true });
+          return i.reply({ content: `🤖 已新增自動回應：有人說「${kw}」就回「${resp}」。`, allowedMentions: { parse: [] } });
         }
         store.run('DELETE FROM autoreplies WHERE guild_id = ? AND keyword = ?', i.guild.id, kw);
-        return i.reply({ content: '已移除。', ephemeral: true });
+        return i.reply(`已移除自動回應「${kw}」。`);
       },
     },
     {

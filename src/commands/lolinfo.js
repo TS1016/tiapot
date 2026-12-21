@@ -135,7 +135,7 @@ module.exports = {
     {
       data: new ContextMenuCommandBuilder().setName('查看 LoL 戰績').setType(ApplicationCommandType.User),
       async execute(i) {
-        await i.deferReply({ ephemeral: true });
+        await i.deferReply();
         const acc = await target(i);
         if (!acc) return i.editReply('這位成員還沒綁定英雄聯盟帳號。');
         return i.editReply({ embeds: [await profileEmbed(i, acc)] });

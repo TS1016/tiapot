@@ -47,7 +47,7 @@ module.exports = {
       data: new SlashCommandBuilder().setName('unlink').setDescription('解除綁定英雄聯盟帳號'),
       async execute(i) {
         store.run('DELETE FROM links WHERE user_id = ?', i.user.id);
-        return i.reply({ content: '已解除綁定。', ephemeral: true });
+        return i.reply({ content: `<@${i.user.id}> 已解除綁定英雄聯盟帳號。`, allowedMentions: { parse: [] } });
       },
     },
     {
@@ -86,7 +86,7 @@ module.exports = {
         store.run('UPDATE links SET autolive = ?, autolive_guild = ?, autolive_voice = ? WHERE user_id = ?', on ? 1 : 0, i.guild.id, voice, i.user.id);
         const s = store.settings(i.guild.id);
         const warn = on && !s.report_channel ? '\n⚠️ 管理員還沒用 /setup 設定戰報頻道，推播會沒有地方發。' : '';
-        return i.reply({ content: `開局自動推播已${on ? '開啟' : '關閉'}。${warn}`, ephemeral: true });
+        return i.reply({ content: `<@${i.user.id}> 的開局自動推播已${on ? '開啟' : '關閉'}。${warn}`, allowedMentions: { parse: [] } });
       },
     },
   ],

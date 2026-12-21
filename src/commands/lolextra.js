@@ -261,7 +261,7 @@ module.exports = {
         }
         if (sub === 'clear') {
           store.run('DELETE FROM goals WHERE guild_id = ? AND user_id = ?', i.guild.id, i.user.id);
-          return i.reply({ content: '已清除目標。', ephemeral: true });
+          return i.reply(`<@${i.user.id}> 清除了自己的段位目標。`);
         }
         const { user, link } = linkOf(i);
         const g = store.get('SELECT * FROM goals WHERE guild_id = ? AND user_id = ?', i.guild.id, user.id);

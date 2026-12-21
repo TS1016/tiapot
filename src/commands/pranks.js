@@ -55,10 +55,10 @@ module.exports = {
         if (sub === 'optout') {
           store.run('DELETE FROM prank_optin WHERE guild_id = ? AND user_id = ?', i.guild.id, i.user.id);
           for (const a of activities.list(i.guild.id, 'prank').filter((x) => x.targetId === i.user.id)) await activities.stop(i.guild.id, a.id);
-          return i.reply({ content: '已退出整人名單，身上的整人效果都解除了。', ephemeral: true });
+          return i.reply({ content: `<@${i.user.id}> 退出了整人名單，身上的整人效果都解除了。`, allowedMentions: { parse: [] } });
         }
         const rows = store.all('SELECT user_id FROM prank_optin WHERE guild_id = ?', i.guild.id);
-        return i.reply({ content: rows.map((r) => `<@${r.user_id}>`).join(' ') || '還沒有人加入。', ephemeral: true, allowedMentions: { parse: [] } });
+        return i.reply({ content: `😈 整人名單：${rows.map((r) => `<@${r.user_id}>`).join(' ') || '還沒有人加入。'}`, allowedMentions: { parse: [] } });
       },
     },
     {

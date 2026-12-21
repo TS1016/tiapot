@@ -120,7 +120,7 @@ module.exports = {
         }
         if (sub === 'delete') {
           store.run('DELETE FROM playlists WHERE guild_id = ? AND name = ?', i.guild.id, name);
-          return i.reply({ content: `已刪除歌單「${name}」。`, ephemeral: true });
+          return i.reply(`🗑️ 已刪除歌單「${name}」。`);
         }
         const row = store.get('SELECT tracks FROM playlists WHERE guild_id = ? AND name = ?', i.guild.id, name);
         if (!row) return replyError(i, '找不到這個歌單。');
